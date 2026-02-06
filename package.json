@@ -1,0 +1,56 @@
+{
+  "name": "opencode-continuity",
+  "version": "0.1.0",
+  "description": "Local-first context continuity system for OpenCode - preserves agent state across sessions and compaction",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist --target node && tsc --emitDeclarationOnly",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src tests",
+    "format": "biome format --write src tests"
+  },
+  "keywords": [
+    "opencode",
+    "plugin",
+    "memory",
+    "context",
+    "continuity",
+    "agent",
+    "local-first"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/minzique/opencode-continuity"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.0.162",
+    "better-sqlite3": "^11.7.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/bun": "latest",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.0"
+  },
+  "opencode": {
+    "type": "plugin",
+    "hooks": [
+      "chat.message",
+      "event",
+      "experimental.session.compacting"
+    ]
+  },
+  "files": [
+    "dist"
+  ]
+}
